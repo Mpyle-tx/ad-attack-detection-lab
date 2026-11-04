@@ -1,0 +1,28 @@
+#!/bin/bash
+# lab start | stop | status
+# Starts the range in dependency order (firewall → DC → SIEM → workstation → attacker)
+# and shuts it down in reverse. Install: cp lab /usr/local/bin/lab && chmod +x /usr/local/bin/lab
+set -u
+
+UP="400 401 403 402 404"     # OPNsense, DC01, Wazuh, WS01, Kali
+DOWN="404 402 403 401 400"
+
+case "${1:-}" in
+  start)
+    for id in $UP; do
+      echo "Starting $id ($(qm config "$id" | awk '/^name:/{print $2}'))"
+      qm start "$id" 2>/dev/null || echo "  already running"
+      [ "$id" = 400 ] && sleep 30   # DHCP + routing
+      [ "$id" = 401 ] && sleep 60   # AD + DNS before members boot
+    done ;;
+  stop)
+    for id in $DOWN; do
+      echo "Shutting down $id"
+      # Clean shutdown via guest agent/ACPI; hard stop after 3 minutes
+      qm shutdown "$id" --timeout 180 --forceStop 1 2>/dev/null
+    done ;;
+  status)
+    qm list | awk 'NR==1 || ($1>=400 && $1<500)' ;;
+  *)
+    echo "usage: lab start|stop|status"; exit 1 ;;
+esac

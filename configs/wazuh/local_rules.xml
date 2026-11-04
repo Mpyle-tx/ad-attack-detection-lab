@@ -1,0 +1,24 @@
+<!--
+  Custom detections for the AD lab.
+  Install: /var/ossec/etc/rules/local_rules.xml on the Wazuh manager, then
+    sudo /var/ossec/bin/wazuh-analysisd -t && sudo systemctl restart wazuh-manager
+  Field names follow Wazuh's Windows eventchannel decoder (win.eventdata.*, camelCase).
+  If a rule never fires, confirm the field names against a raw event in wazuh-logtest.
+-->
+<group name="windows,kerberos,kerberoasting,">
+
+  <!-- T1558.003 Kerberoasting: a user requests an RC4-encrypted service ticket for a
+       user-account SPN. Modern clients request AES (0x12); attack tools downgrade to RC4
+       (0x17) because RC4 hashes crack far faster. Machine accounts (ending in $) are excluded. -->
+  <rule id="100100" level="12">
+    <if_sid>60103</if_sid>
+    <field name="win.system.eventID">^4769$</field>
+    <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+    <field name="win.eventdata.serviceName" negate="yes">\$$</field>
+    <description>Possible Kerberoasting: RC4 ticket for $(win.eventdata.serviceName) by $(win.eventdata.targetUserName) from $(win.eventdata.ipAddress)</description>
+    <mitre>
+      <id>T1558.003</id>
+    </mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,14 @@
+# Never commit secrets or install artifacts
+wazuh-install-files.tar
+wazuh-passwords.txt
+*.kdbx
+*.pem
+*.key
+.env
+# Attack output
+kerberoast.txt
+*.potfile
+hashcat.potfile
+# OS cruft
+.DS_Store
+Thumbs.db

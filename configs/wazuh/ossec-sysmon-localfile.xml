@@ -1,0 +1,8 @@
+<!-- Append ONCE to C:\Program Files (x86)\ossec-agent\ossec.conf, then: Restart-Service WazuhSvc
+     A duplicate block causes every Sysmon event to be ingested and alerted twice. -->
+<ossec_config>
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+</ossec_config>
