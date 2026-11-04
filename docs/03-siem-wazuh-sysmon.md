@@ -44,6 +44,8 @@ Agent config snippet: [`configs/wazuh/ossec-sysmon-localfile.xml`](../configs/wa
 - Dashboard → **Endpoints**: DC01 (001) and WS01 (002) both `active`.
 - Threat Hunting: `agent.name:DC01 and rule.groups:sysmon` returns Sysmon events (event ID 1, process creation).
 
+![Agents active](../evidence/00-agents-active.png)
+
 ## Custom rules
 
 [`configs/wazuh/local_rules.xml`](../configs/wazuh/local_rules.xml) → `/var/ossec/etc/rules/local_rules.xml` on the manager:

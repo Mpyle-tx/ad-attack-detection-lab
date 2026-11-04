@@ -1,0 +1,4 @@
+* text=auto
+*.sh text eol=lf
+scripts/proxmox/lab text eol=lf
+*.png binary

@@ -30,6 +30,8 @@ ping -c2 192.168.4.1     # 100% loss: blocked and logged by "Attacker cannot rea
 nxc smb 10.10.10.10 -u jsmith -p 'Summer2026!' -d corp.internal   # [+] valid domain creds
 ```
 
+![Isolation check](../evidence/00-kali-isolation.png)
+
 ## Operating rules
 
 - Kali never holds real credentials or personal sessions. Treat the whole lab as compromised by design.

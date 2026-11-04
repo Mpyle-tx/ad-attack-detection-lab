@@ -61,7 +61,7 @@ It is tagged T1558.003, so it appears on the MITRE ATT&CK dashboard under Creden
 
 Validation: re-run `GetUserSPNs`, then search `rule.id:100100`.
 
-![Wazuh alert 100100](../evidence/01-kerberoast-wazuh-alert.png)
+<!-- Add after the rule fires: ![Wazuh alert 100100](../evidence/01-kerberoast-wazuh-alert.png) -->
 
 ### Tuning notes
 
